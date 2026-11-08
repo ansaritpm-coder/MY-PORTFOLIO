@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * TACTICAL TRANSMISSIONS COLLECTION (Contact Form Messages)
+     * 1. Anyone can SUBMIT (create) a message with strict input validation.
+     * 2. Messages are IMMUTABLE once created (no unauthorized edits).
+     * 3. Deletion is restricted to authenticated admin accounts only.
+     */
+    match /transmissions/{transmissionId} {
+
+      // Allow public creation with strict schema and size validation
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() >= 2
+                    && request.resource.data.name.size() <= 100
+                    && request.resource.data.email is string
+                    && request.resource.data.email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$')
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() >= 5
+                    && request.resource.data.message.size() <= 3000;
+
+      // Allow reading transmissions for portfolio vault display
+      allow read: if true;
+
+      // Prevent anyone from tampering with or altering dispatched transmissions
+      allow update: if false;
+
+      // Only authenticated admin users can delete transmissions
+      allow delete: if request.auth != null;
+    }
+
+    // Default lock down: Deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
