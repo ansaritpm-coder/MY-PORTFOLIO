@@ -15,10 +15,27 @@ export interface ProjectItem {
   description: string;
   technologies: string[];
   features: string[];
+  challenge?: string;
+  architecture?: string;
+  outcome?: string;
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;
   category: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  badge: string;
+  description: string;
+  deliverables: string[];
+  stack: string[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface SceneMeta {

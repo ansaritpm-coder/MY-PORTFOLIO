@@ -1,20 +1,40 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CinematicCanvas } from './3d/CinematicCanvas';
-import { TacticalHUD } from './ui/TacticalHUD';
-import { LoadingScreen } from './ui/LoadingScreen';
-import { Scene1Intro } from './scenes/Scene1Intro';
-import { Scene2Bullet } from './scenes/Scene2Bullet';
-import { Scene3FullStack } from './scenes/Scene3FullStack';
-import { Scene4ZaraxCEO } from './scenes/Scene4ZaraxCEO';
-import { Scene5FaceName } from './scenes/Scene5FaceName';
-import { Scene6Skills } from './scenes/Scene6Skills';
 import { PortfolioSection } from './portfolio/PortfolioSection';
 import { sound } from '../audio/soundEngine';
 
+const CinematicCanvas = lazy(() =>
+  import('./3d/CinematicCanvas').then((m) => ({ default: m.CinematicCanvas }))
+);
+const TacticalHUD = lazy(() =>
+  import('./ui/TacticalHUD').then((m) => ({ default: m.TacticalHUD }))
+);
+const LoadingScreen = lazy(() =>
+  import('./ui/LoadingScreen').then((m) => ({ default: m.LoadingScreen }))
+);
+const Scene1Intro = lazy(() =>
+  import('./scenes/Scene1Intro').then((m) => ({ default: m.Scene1Intro }))
+);
+const Scene2Bullet = lazy(() =>
+  import('./scenes/Scene2Bullet').then((m) => ({ default: m.Scene2Bullet }))
+);
+const Scene3FullStack = lazy(() =>
+  import('./scenes/Scene3FullStack').then((m) => ({ default: m.Scene3FullStack }))
+);
+const Scene4ZaraxCEO = lazy(() =>
+  import('./scenes/Scene4ZaraxCEO').then((m) => ({ default: m.Scene4ZaraxCEO }))
+);
+const Scene5FaceName = lazy(() =>
+  import('./scenes/Scene5FaceName').then((m) => ({ default: m.Scene5FaceName }))
+);
+const Scene6Skills = lazy(() =>
+  import('./scenes/Scene6Skills').then((m) => ({ default: m.Scene6Skills }))
+);
+
 export const CinematicExperience: React.FC = () => {
-  const [hasStarted, setHasStarted] = useState(false);
-  const [currentScene, setCurrentScene] = useState<number>(1);
+  // Render full crawlable portfolio immediately on load; 3D cinematic intro is opt-in via button
+  const [hasStarted, setHasStarted] = useState(true);
+  const [currentScene, setCurrentScene] = useState<number>(7);
   const [mouseX, setMouseX] = useState<number>(0);
   const [mouseY, setMouseY] = useState<number>(0);
   const isThrottled = useRef(false);
@@ -56,16 +76,6 @@ export const CinematicExperience: React.FC = () => {
 
     // In portfolio section, let native touch scrolling happen
     if (currentScene === 7) {
-      if (window.scrollY === 0 && deltaY < -60) {
-        if (!isThrottled.current) {
-          isThrottled.current = true;
-          setCurrentScene(6);
-          sound.playTacticalBeep(650);
-          setTimeout(() => {
-            isThrottled.current = false;
-          }, 800);
-        }
-      }
       return;
     }
 
@@ -101,18 +111,8 @@ export const CinematicExperience: React.FC = () => {
     if (!hasStarted) return;
 
     const handleWheel = (e: WheelEvent) => {
-      // If user is inside the portfolio (scene 7), let normal scrolling happen unless scrolling up at top
+      // If user is inside the portfolio (scene 7), let normal scrolling happen
       if (currentScene === 7) {
-        if (window.scrollY === 0 && e.deltaY < -40) {
-          if (!isThrottled.current) {
-            isThrottled.current = true;
-            setCurrentScene(6);
-            sound.playTacticalBeep(650);
-            setTimeout(() => {
-              isThrottled.current = false;
-            }, 800);
-          }
-        }
         return;
       }
 
@@ -202,52 +202,62 @@ export const CinematicExperience: React.FC = () => {
       {/* Loading Boot Screen */}
       <AnimatePresence>
         {!hasStarted && (
-          <LoadingScreen
-            onStart={() => {
-              setHasStarted(true);
-            }}
-          />
+          <Suspense fallback={null}>
+            <LoadingScreen
+              onStart={() => {
+                setHasStarted(true);
+              }}
+            />
+          </Suspense>
         )}
       </AnimatePresence>
 
-      {/* 3D Cinematic Canvas (Active in background across all scenes) */}
-      <CinematicCanvas
-        currentScene={currentScene}
-        scrollProgress={(currentScene - 1) / 6}
-        mouseX={mouseX}
-        mouseY={mouseY}
-      />
+      {/* 3D Cinematic Canvas & Tactical HUD (Lazy-loaded only for scenes 1-6) */}
+      {currentScene <= 6 && (
+        <Suspense fallback={null}>
+          <CinematicCanvas
+            currentScene={currentScene}
+            scrollProgress={(currentScene - 1) / 6}
+            mouseX={mouseX}
+            mouseY={mouseY}
+          />
+          {hasStarted && (
+            <TacticalHUD
+              currentScene={currentScene}
+              onSelectScene={(sceneId) => setCurrentScene(sceneId)}
+              mouseX={mouseX}
+              mouseY={mouseY}
+            />
+          )}
+        </Suspense>
+      )}
 
       {/* Military CRT Scanline & Grain Overlay */}
       <div className="fixed inset-0 scanlines opacity-40 pointer-events-none z-20" />
 
-      {/* Tactical HUD (Corner reticles, mission clock, compass, scene navigation) */}
-      {hasStarted && (
-        <TacticalHUD
-          currentScene={currentScene}
-          onSelectScene={(sceneId) => setCurrentScene(sceneId)}
-          mouseX={mouseX}
-          mouseY={mouseY}
-        />
-      )}
-
       {/* Cinematic Scene Overlays 1 to 6 */}
       {hasStarted && currentScene <= 6 && (
-        <AnimatePresence mode="wait">
-          {renderSceneOverlay()}
-        </AnimatePresence>
+        <Suspense fallback={null}>
+          <AnimatePresence mode="wait">
+            {renderSceneOverlay()}
+          </AnimatePresence>
+        </Suspense>
       )}
 
-      {/* Scene 7: Full Developer Portfolio Section */}
+      {/* Scene 7: Full Developer Portfolio Section (rendered immediately on initial load) */}
       {hasStarted && currentScene === 7 && (
         <motion.div
           key="portfolio"
-          initial={{ opacity: 0, y: 50 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
           className="relative z-20"
         >
-          <PortfolioSection onBackToCinematic={() => setCurrentScene(1)} />
+          <PortfolioSection
+            onBackToCinematic={() => {
+              window.scrollTo({ top: 0 });
+              setCurrentScene(1);
+            }}
+          />
         </motion.div>
       )}
     </div>

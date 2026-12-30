@@ -1,4 +1,4 @@
-import { SkillItem, ProjectItem, SceneMeta } from '../types';
+import { SkillItem, ProjectItem, SceneMeta, ServiceItem, FaqItem } from '../types';
 
 export const SCENES: SceneMeta[] = [
   {
@@ -116,8 +116,13 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Interactive radar map layers with high-resolution precipitation and wind-shear displays',
       'Automated disaster broadcast notifications built for municipal defense and rescue teams',
     ],
+    challenge:
+      'Emergency teams and citizens need rapid, plain-language storm and flood risk briefings rather than raw meteorological tables.',
+    architecture:
+      'FastAPI backend aggregating Open-Meteo telemetry, Groq LLM synthesis for instant alerts, and interactive Leaflet radar overlays.',
+    outcome:
+      'Built for Smart India Hackathon 2026 (Team Blackcaps) with real-time hyper-local forecasting and automated alert generation.',
     githubUrl: 'https://github.com/ansaritpm-coder',
-    liveUrl: '#',
     featured: true,
   },
   {
@@ -134,8 +139,13 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Offline-tolerant caching for zero downtime during network fluctuations',
       'Instant sales analytics, top-selling beverage analytics, and daily cash-drawer reporting',
     ],
+    challenge:
+      'High-volume retail counters needed instant touch billing, thermal receipt output, and live multi-counter daily sales tracking without expensive desktop POS hardware.',
+    architecture:
+      'Browser-based PWA deployed on Vercel with Firebase Firestore real-time sync, offline persistence, and one-tap invoice tallying.',
+    outcome:
+      'Deployed for daily retail counter operations with sub-second checkout flow and automated cash-drawer reconciliation.',
     githubUrl: 'https://github.com/ansaritpm-coder',
-    liveUrl: '#',
     featured: true,
   },
   {
@@ -152,9 +162,97 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Hardened Cloudflare Tunnel reverse proxies for local hardware to cloud production bridges',
       'Full lifecycle development from brand identity at ZaraxDigital to production deployment',
     ],
+    challenge:
+      'Small businesses and startups needed tailored booking portals, inventory automation, and local-to-cloud bridges that generic no-code templates could not support.',
+    architecture:
+      'Modular React/TypeScript frontends paired with Node.js/FastAPI backends, MongoDB/Firestore persistence, and Cloudflare Tunnel ingress.',
+    outcome:
+      'Delivered 30+ consecutive builds and production client systems spanning booking flows, retail dashboards, and automated web workflows.',
     githubUrl: 'https://github.com/ansaritpm-coder',
-    liveUrl: '#',
     featured: true,
+  },
+];
+
+export const SERVICES_DATA: ServiceItem[] = [
+  {
+    id: 'custom-web-app-development',
+    title: 'Custom Web Application Development',
+    badge: 'FULL-STACK ENGINEERING',
+    description:
+      'End-to-end SaaS MVPs, admin dashboards, and tailored business portals engineered with React, Next.js, TypeScript, Node.js, and Python.',
+    deliverables: [
+      'Responsive UI/UX architecture & role-based authentication (RBAC)',
+      'REST/FastAPI/Node.js backend APIs with PostgreSQL, MongoDB, or Firestore',
+      '100% source code ownership and cloud deployment on Vercel/AWS',
+    ],
+    stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'FastAPI'],
+  },
+  {
+    id: 'pos-billing-systems',
+    title: 'POS & Retail Billing Web Apps',
+    badge: 'COMMERCIAL SYSTEMS',
+    description:
+      'High-speed, touch-friendly point-of-sale billing, thermal receipt printing, inventory tracking, and real-time multi-counter sales reporting.',
+    deliverables: [
+      'Sub-second checkout UI with offline-tolerant local caching',
+      'Real-time cloud synchronization and daily cash-drawer analytics',
+      'Custom tax, GST/invoice formatting, and hardware bridge workflows',
+    ],
+    stack: ['JavaScript', 'Firebase Firestore', 'Node.js', 'PWA', 'Vercel'],
+  },
+  {
+    id: 'event-booking-platforms',
+    title: 'Event Booking & Scheduling Platforms',
+    badge: 'BOOKING WORKFLOWS',
+    description:
+      'Custom reservation portals, slot management, automated WhatsApp/email confirmations, and integrated online payment flows.',
+    deliverables: [
+      'Real-time availability calendar and multi-tier ticket/slot booking',
+      'Automated invoice generation and WhatsApp/email notification hooks',
+      'Organizer admin panel with attendee check-in and exportable reports',
+    ],
+    stack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Payment APIs'],
+  },
+  {
+    id: 'ai-api-integrations',
+    title: 'AI Workflows & API Integrations',
+    badge: 'AUTOMATION & AI',
+    description:
+      'Production integration of LLMs, custom webhooks, Cloudflare Tunnels, and third-party services into existing web applications.',
+    deliverables: [
+      'LLM assistants, automated briefings, and structured data pipelines',
+      'Secure reverse-proxy bridges from local devices to cloud apps',
+      'Performance tuning, technical SEO foundations, and security hardening',
+    ],
+    stack: ['Python', 'FastAPI', 'Groq / LLM APIs', 'Cloudflare Tunnels', 'AWS'],
+  },
+];
+
+export const FAQ_DATA: FaqItem[] = [
+  {
+    question: 'How long does it take to build a custom web app MVP?',
+    answer:
+      'Focused MVPs, booking portals, or POS billing web apps typically launch in 2 to 6 weeks depending on integrations, user roles, and dashboard complexity. Every project runs in clear weekly milestones.',
+  },
+  {
+    question: 'Which tech stack does Zarax Digital use for custom web development?',
+    answer:
+      'Frontends are built with React, Next.js, TypeScript, and Tailwind CSS. Backends use Node.js/Express or Python (FastAPI/Flask) paired with MongoDB Atlas, Firebase Firestore, MySQL, or SQLite.',
+  },
+  {
+    question: 'Do I receive full source code and IP ownership?',
+    answer:
+      'Yes. Clients receive complete GitHub repository access, deployment configuration, and 100% intellectual property ownership upon completion.',
+  },
+  {
+    question: 'Can you build custom POS billing or event booking systems with payment integration?',
+    answer:
+      'Yes. Zarax Digital builds bespoke retail POS billing systems (like the Aysha Tea Stall POS app with real-time sync and offline resilience) as well as custom event booking portals with automated notifications and payment gateways.',
+  },
+  {
+    question: 'How do we start a project or request a quote?',
+    answer:
+      'Use the Contact form below, message directly on WhatsApp (+91 63830 38726), or email zaraxdigital@gmail.com with your project goals, core features, and target timeline.',
   },
 ];
 

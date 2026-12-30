@@ -26,8 +26,15 @@ import {
   Download,
   Trash2,
   X,
+  ChevronDown,
 } from 'lucide-react';
-import { PROJECTS_DATA, SKILLS_CATEGORIES, PROFILE_INFO } from '../../data/portfolioData';
+import {
+  PROJECTS_DATA,
+  SKILLS_CATEGORIES,
+  PROFILE_INFO,
+  SERVICES_DATA,
+  FAQ_DATA,
+} from '../../data/portfolioData';
 import { sound } from '../../audio/soundEngine';
 import { TacticalSecurity } from '../../services/security';
 import { tacticalDB, TransmissionRecord } from '../../services/databaseService';
@@ -70,6 +77,7 @@ interface PortfolioSectionProps {
 export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCinematic }) => {
   const [activeSkillTab, setActiveSkillTab] = useState<'all' | 'languages' | 'frameworks' | 'databases' | 'tools'>('all');
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
 
   // WhatsApp Configuration State
   const [whatsappNumber, setWhatsappNumber] = useState<string>(() => {
@@ -179,9 +187,48 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
       : SKILLS_CATEGORIES.find((c) => c.id === activeSkillTab)?.skills || [];
 
   return (
-    <div className="relative min-h-screen bg-[#050706] text-white pt-20 sm:pt-24 pb-16 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto z-20">
+    <div className="relative min-h-screen bg-[#050706] text-white pb-16 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto z-20">
       {/* Background Subtle Camo Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1b251e_1px,transparent_1px),linear-gradient(to_bottom,#1b251e_1px,transparent_1px)] bg-[size:32px_32px] opacity-20 pointer-events-none" />
+
+      {/* Semantic Sticky Navigation Header */}
+      <header className="sticky top-0 z-30 -mx-3 sm:-mx-6 lg:-mx-8 px-3 sm:px-6 lg:px-8 py-3 mb-6 sm:mb-10 bg-[#050706]/90 backdrop-blur-md border-b border-[#1e2a21]">
+        <nav aria-label="Primary Navigation" className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <a href="#about" className="flex items-center space-x-2.5 text-white hover:text-orange-400 transition-colors">
+            <img
+              src="/assets/zarax-logo.jpg"
+              alt="Zarax Digital"
+              width={32}
+              height={32}
+              decoding="async"
+              className="w-8 h-8 rounded border border-cyan-500/60 object-contain bg-black"
+            />
+            <span className="font-display font-bold text-sm sm:text-base tracking-wider">ZARAX DIGITAL</span>
+          </a>
+
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-[11px] sm:text-xs font-mono">
+            <a href="#about" className="text-gray-300 hover:text-orange-400 transition-colors">About</a>
+            <a href="#services" className="text-gray-300 hover:text-orange-400 transition-colors">Services</a>
+            <a href="#skills" className="text-gray-300 hover:text-orange-400 transition-colors">Skills</a>
+            <a href="#projects" className="text-gray-300 hover:text-orange-400 transition-colors">Projects</a>
+            <a href="#faq" className="text-gray-300 hover:text-orange-400 transition-colors">FAQ</a>
+            <a
+              href="#contact"
+              className="px-2.5 py-1 bg-orange-600/20 hover:bg-orange-600/40 border border-orange-500/60 text-orange-300 hover:text-white rounded font-bold transition-colors"
+            >
+              Hire / Contact
+            </a>
+            <button
+              type="button"
+              onClick={onBackToCinematic}
+              className="hidden sm:inline-flex items-center space-x-1 px-2.5 py-1 bg-black/70 hover:bg-[#151f18] border border-[#3A4B3A] text-gray-300 hover:text-white rounded transition-colors"
+            >
+              <Sparkles className="w-3 h-3 text-amber-400" />
+              <span>3D INTRO</span>
+            </button>
+          </div>
+        </nav>
+      </header>
 
       {/* Hero Dossier Header */}
       <div className="relative border border-[#2b3a2e] bg-gradient-to-r from-[#0a0f0c] via-[#0d1410] to-[#0a0f0c] p-4 sm:p-6 lg:p-10 rounded-xl mb-10 sm:mb-16 tactical-box shadow-2xl">
@@ -191,18 +238,29 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
             <div className="relative w-32 h-32 sm:w-44 sm:h-44 rounded-xl overflow-hidden border-2 border-orange-500 shadow-[0_0_35px_rgba(255,85,0,0.4)]">
               <img
                 src="/assets/soldier-hero.jpg"
-                alt="THAMEEMUL ANSARI - Indian Army Officer Render"
+                alt="Thameemul Ansari, Founder and Full Stack Developer at Zarax Digital"
+                width={172}
+                height={172}
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2 flex justify-between items-center text-[10px] font-mono bg-black/80 px-2 py-0.5 rounded border border-orange-500/40">
-                <span className="text-orange-400 font-bold">OPERATOR</span>
-                <span className="text-emerald-400">VERIFIED</span>
+              <div className="absolute bottom-2 left-2 right-10 sm:right-12 flex justify-between items-center text-[9px] sm:text-[10px] font-mono bg-black/80 px-1.5 py-0.5 rounded border border-orange-500/40">
+                <span className="text-orange-400 font-bold">DEV</span>
+                <span className="text-emerald-400">ACTIVE</span>
               </div>
             </div>
             {/* Zarax Digital Mini Hologram */}
             <div className="absolute -bottom-2 -right-2 sm:-bottom-3 sm:-right-3 w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-black/90 border border-cyan-400/80 p-1 shadow-lg">
-              <img src="/assets/zarax-logo.jpg" alt="ZD" className="w-full h-full object-contain" />
+              <img
+                src="/assets/zarax-logo.jpg"
+                alt="Zarax Digital logo"
+                width={46}
+                height={46}
+                decoding="async"
+                className="w-full h-full object-contain"
+              />
             </div>
           </div>
 
@@ -210,20 +268,20 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
           <div className="flex-1 text-center lg:text-left">
             <div className="inline-flex items-center space-x-2 px-2.5 sm:px-3 py-1 bg-orange-950/60 border border-orange-500/50 rounded-full mb-3 text-[11px] sm:text-xs font-mono text-orange-400 tracking-wider sm:tracking-widest">
               <Radio className="w-3.5 h-3.5 text-orange-400 animate-pulse flex-shrink-0" />
-              <span>OFFICIAL SERVICE DOSSIER // CALLSIGN: DEV-LEADER</span>
+              <span>ZARAX DIGITAL // CUSTOM WEB APP &amp; FULL-STACK STUDIO</span>
             </div>
 
             <h1 className="font-display font-black tracking-wider text-white uppercase leading-tight mb-2">
               <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl">
-                THAMEEMUL
+                THAMEEMUL ANSARI
               </span>
-              <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-widest mt-0.5">
-                ANSARI
+              <span className="block text-sm sm:text-lg md:text-xl text-orange-400 tracking-wide mt-1">
+                Custom Web App &amp; Full-Stack Developer — Zarax Digital
               </span>
             </h1>
 
-            <p className="text-xs sm:text-sm md:text-base font-mono text-orange-400 font-bold tracking-wider sm:tracking-widest uppercase mb-4">
-              FULL STACK DEVELOPER | FOUNDER &amp; CEO – ZARAXDIGITAL
+            <p className="text-xs sm:text-sm font-mono text-gray-300 tracking-wide mb-4">
+              React, Next.js, Node.js &amp; Python Engineering for SaaS MVPs, POS Billing Apps &amp; Booking Systems
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-xs font-mono text-gray-300">
@@ -344,6 +402,70 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
         </div>
       </section>
 
+      {/* SECTION 01B: SOFTWARE & WEB DEVELOPMENT SERVICES */}
+      <section id="services" className="mb-16 sm:mb-20">
+        <div className="flex items-center space-x-3 mb-6 sm:mb-8">
+          <div className="w-3 h-8 bg-emerald-500 rounded-sm" />
+          <div>
+            <span className="text-xs font-mono text-emerald-400 tracking-widest uppercase block">
+              SERVICES // FULL-STACK SOLUTIONS
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-display font-bold uppercase tracking-wider text-white">
+              CUSTOM WEB APP DEVELOPMENT SERVICES
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {SERVICES_DATA.map((service) => (
+            <div
+              key={service.id}
+              className="tactical-box p-5 sm:p-7 rounded-xl bg-gradient-to-b from-[#0a100d] to-[#070b09] border border-[#1e2f23] hover:border-emerald-500/60 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-block text-[10px] font-mono tracking-widest px-2.5 py-1 bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 rounded uppercase font-bold mb-3">
+                  {service.badge}
+                </span>
+                <h3 className="text-lg sm:text-xl font-display font-bold text-white uppercase tracking-wide mb-2">
+                  {service.title}
+                </h3>
+                <p className="text-gray-300 text-xs sm:text-sm font-sans leading-relaxed mb-4">
+                  {service.description}
+                </p>
+                <ul className="space-y-1.5 mb-4">
+                  {service.deliverables.map((item) => (
+                    <li key={item} className="flex items-start space-x-2 text-xs font-sans text-gray-300">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-1.5 pt-3 mb-4 border-t border-gray-800">
+                  {service.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[10px] sm:text-[11px] font-mono px-2 py-0.5 bg-black/70 text-gray-300 border border-gray-800 rounded"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-950/50 hover:bg-emerald-900/60 border border-emerald-500/60 text-emerald-300 hover:text-white rounded text-xs font-mono font-bold tracking-wider uppercase transition-all"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Scope This Project</span>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SECTION 2: TECHNICAL SKILLS */}
       <section id="skills" className="mb-16 sm:mb-20">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8">
@@ -359,8 +481,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
             </div>
           </div>
 
-          {/* Category Filter Tabs */}
-          <div className="flex overflow-x-auto max-w-full pb-2 gap-1.5 sm:gap-2 no-scrollbar">
+          {/* Category Filter Tabs (wrapped cleanly for mobile viewports) */}
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 max-w-full">
             {[
               { id: 'all', label: 'ALL ARSENAL' },
               { id: 'languages', label: 'LANGUAGES' },
@@ -482,7 +604,30 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
                   ))}
                 </div>
 
-                {/* Action Links */}
+                {/* Action Links & Case Study Architecture Toggle */}
+                {expandedProjectId === project.id && (
+                  <div className="mb-4 p-3.5 bg-black/70 border border-cyan-500/40 rounded-lg space-y-2 text-xs font-sans text-gray-300">
+                    {project.challenge && (
+                      <div>
+                        <span className="font-mono text-[10px] text-orange-400 uppercase block">Problem</span>
+                        <p>{project.challenge}</p>
+                      </div>
+                    )}
+                    {project.architecture && (
+                      <div>
+                        <span className="font-mono text-[10px] text-cyan-400 uppercase block">Architecture</span>
+                        <p>{project.architecture}</p>
+                      </div>
+                    )}
+                    {project.outcome && (
+                      <div>
+                        <span className="font-mono text-[10px] text-emerald-400 uppercase block">Outcome</span>
+                        <p>{project.outcome}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                   {project.githubUrl && (
                     <a
@@ -492,10 +637,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
                       className="flex-1 py-2.5 px-3 bg-black/80 hover:bg-[#141e17] border border-gray-700 hover:border-gray-500 text-gray-200 rounded text-xs font-mono font-bold tracking-wider uppercase transition-all flex items-center justify-center space-x-2"
                     >
                       <GithubIcon className="w-4 h-4" />
-                      <span>SOURCE CODE</span>
+                      <span>
+                        {project.githubUrl === 'https://github.com/ansaritpm-coder' ? 'GITHUB PROFILE' : 'SOURCE CODE'}
+                      </span>
                     </a>
                   )}
-                  {project.liveUrl && (
+                  {project.liveUrl && project.liveUrl !== '#' ? (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -505,10 +652,58 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
                       <ExternalLink className="w-4 h-4" />
                       <span>INSPECT DEPLOYMENT</span>
                     </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sound.playTacticalBeep(880);
+                        setExpandedProjectId(expandedProjectId === project.id ? null : project.id);
+                      }}
+                      className="flex-1 py-2.5 px-3 bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-500/60 hover:border-cyan-400 text-cyan-300 hover:text-white rounded text-xs font-mono font-bold tracking-wider uppercase transition-all flex items-center justify-center space-x-2"
+                    >
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          expandedProjectId === project.id ? 'rotate-180' : ''
+                        }`}
+                      />
+                      <span>{expandedProjectId === project.id ? 'HIDE CASE STUDY' : 'CASE STUDY & ARCHITECTURE'}</span>
+                    </button>
                   )}
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 3B: FREQUENTLY ASKED QUESTIONS */}
+      <section id="faq" className="mb-16 sm:mb-20">
+        <div className="flex items-center space-x-3 mb-6 sm:mb-8">
+          <div className="w-3 h-8 bg-orange-500 rounded-sm" />
+          <div>
+            <span className="text-xs font-mono text-orange-400 tracking-widest uppercase block">
+              FAQ // PROJECT SCOPING &amp; DELIVERY
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-display font-bold uppercase tracking-wider text-white">
+              FREQUENTLY ASKED QUESTIONS
+            </h2>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {FAQ_DATA.map((faq) => (
+            <details
+              key={faq.question}
+              className="group p-4 sm:p-5 bg-[#0a0f0d] border border-[#1e2a21] open:border-orange-500/60 rounded-xl transition-colors"
+            >
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white">
+                <span>{faq.question}</span>
+                <ChevronDown className="w-4 h-4 text-orange-400 flex-shrink-0 transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 pt-3 border-t border-gray-800 text-xs sm:text-sm font-sans text-gray-300 leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
           ))}
         </div>
       </section>
@@ -974,17 +1169,23 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onBackToCine
       </AnimatePresence>
 
       {/* FOOTER */}
-      <footer className="pt-8 border-t border-[#1e2a21] flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-gray-500 gap-4">
+      <footer className="pt-8 border-t border-[#1e2a21] flex flex-col lg:flex-row items-center justify-between text-xs font-mono text-gray-500 gap-4">
         <div className="flex items-center space-x-3">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>GRID: 8.1833° N, 77.4119° E // TAMIL NADU, INDIA</span>
+          <span>TAMIL NADU, INDIA // © {new Date().getFullYear()} THAMEEMUL ANSARI • ZARAXDIGITAL</span>
         </div>
 
-        <div>
-          <span>© {new Date().getFullYear()} THAMEEMUL ANSARI • ZARAXDIGITAL. ALL RIGHTS RESERVED.</span>
-        </div>
+        <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-4 text-gray-400">
+          <a href="#about" className="hover:text-orange-400 transition-colors">About</a>
+          <a href="#services" className="hover:text-orange-400 transition-colors">Services</a>
+          <a href="#skills" className="hover:text-orange-400 transition-colors">Skills</a>
+          <a href="#projects" className="hover:text-orange-400 transition-colors">Projects</a>
+          <a href="#faq" className="hover:text-orange-400 transition-colors">FAQ</a>
+          <a href="#contact" className="hover:text-orange-400 transition-colors">Contact</a>
+        </nav>
 
         <button
+          type="button"
           onClick={() => {
             sound.playTacticalBeep(1000);
             window.scrollTo({ top: 0, behavior: 'smooth' });
